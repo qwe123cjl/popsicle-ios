@@ -1,0 +1,14 @@
+name: probe
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        default: "macos-15"
+jobs:
+  probe:
+    runs-on: ${{ inputs.label }}
+    steps:
+      - run: |
+          sw_vers
+          ls -d /Applications/Xcode*.app
+          xcodebuild -version
